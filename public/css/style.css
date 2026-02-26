@@ -1,0 +1,1015 @@
+/* =======================
+   BODY & FLEX LAYOUT
+======================= */
+html {
+  height: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  overflow-y: auto; /* crucial for sticky navbar */
+}
+
+main.flex-fill {
+  flex: 1 0 auto; /* main content grows correctly */
+}
+
+/* =======================
+   NAVBAR STICKY + STYLING
+======================= */
+.custom-navbar {
+  position: -webkit-sticky; /* Safari */
+  position: sticky;
+  top: 0;
+  z-index: 1030; /* above content */
+  flex-shrink: 0; /* prevent shrinking inside flex layout */
+  background-color: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  padding: 0.5rem 1rem;
+}
+
+/* Brand styling */
+.custom-navbar .navbar-brand {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1f2937;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.custom-navbar .navbar-brand i {
+  color: #ff6b6b;
+}
+
+/* Nav links styling */
+.custom-navbar .nav-link {
+  color: #1f2937;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.custom-navbar .nav-link:hover,
+.custom-navbar .nav-link:focus {
+  color: #ff6b6b;
+}
+
+/* Host link CTA */
+.host-link {
+  font-weight: 600;
+  color: #3b82f6;
+}
+
+.host-link:hover {
+  color: #2563eb;
+}
+
+/* Auth buttons */
+.btn-auth {
+  border-radius: 0.375rem;
+  padding: 0.375rem 0.85rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.btn-outline-dark.btn-auth:hover {
+  background-color: #1f2937;
+  color: #fff;
+}
+
+.btn-primary.btn-auth:hover {
+  background-color: #2563eb;
+}
+
+.btn-outline-danger.btn-auth:hover {
+  background-color: #ef4444;
+  color: #fff;
+}
+
+/* =======================
+   SEARCH BAR
+======================= */
+.search-form {
+  width: 100%;
+  max-width: 400px;
+  position: relative;
+  margin-left: auto; /* center horizontally */
+  margin-right: auto;
+}
+
+.search-input {
+  width: 100%;
+  padding-right: 2.5rem;
+  border-radius: 0.375rem;
+  border: 1px solid #d1d5db;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+}
+
+.btn-search {
+  position: absolute;
+  right: 0.25rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: #3b82f6;
+  border: none;
+  color: #fff;
+  padding: 0.375rem 0.6rem;
+  border-radius: 0.375rem;
+  cursor: pointer;
+}
+
+.btn-search:hover {
+  background-color: #2563eb;
+}
+
+/* =======================
+   RESPONSIVE ADJUSTMENTS
+======================= */
+@media (max-width: 768px) {
+  .navbar-nav {
+    gap: 0.5rem;
+  }
+
+  .search-form {
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+  }
+}
+
+/* Optional: smaller screens tweaks */
+@media (max-width: 576px) {
+  .search-form {
+    max-width: 100%;
+  }
+
+  .host-link,
+  .btn-auth {
+    font-size: 0.9rem;
+    padding: 0.35rem 0.7rem;
+  }
+}
+
+/* .............................footer........................................ */
+.f-info-links a {
+  text-decoration: none;
+  color: #222222;
+}
+
+.f-info-links a:hover {
+  text-decoration: underline;
+  color: #222222;
+}
+
+.f-info-links,
+.f-info-socials,
+.f-info-brand {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.f-info-socials i {
+  font-size: 1.5rem;
+  margin-right: 1rem;
+}
+
+.f-info {
+  text-align: center;
+  height: 8rem;
+  background-color: #ebebeb;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: space-evenly;
+}
+
+/*............. Cards.............. */
+.card {
+  border: none !important;
+  margin-bottom: 2rem;
+}
+
+.card-img-top {
+  border-radius: 1rem !important;
+  width: 100% !important;
+  object-fit: cover !important;
+}
+
+.card-body {
+  padding: 0 !important;
+}
+
+.card-text p {
+  font-weight: 400 !important;
+}
+
+.listing-link {
+  text-decoration: none;
+}
+
+/* .............Card Effect .....................*/
+.card-img-overlay {
+  opacity: 0;
+}
+
+.card-img-overlay:hover {
+  opacity: 0.2;
+  background-color: rgb(216, 208, 208);
+}
+
+/* ................New page ...............*/
+.add-btn {
+  background-color: #fe424d !important;
+  border: none !important;
+}
+
+/* ................Edit page ...............*/
+.edit-btn {
+  background-color: #fe424d !important;
+  border: none !important;
+}
+
+/* .................................index.ejs .......................................*/
+
+/* ================= FILTER BAR ================= */
+
+#filters {
+  display: flex;
+  gap: 28px;
+  overflow-x: auto;
+  padding: 12px 6px;
+  border-bottom: 1px solid #eee;
+  margin-bottom: 18px;
+}
+
+#filters::-webkit-scrollbar {
+  display: none;
+}
+
+.filter {
+  text-align: center;
+  min-width: 70px;
+  color: #717171;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.filter i {
+  font-size: 1.2rem;
+  margin-bottom: 6px;
+}
+
+.filter p {
+  font-size: 0.75rem;
+  margin: 0;
+}
+
+.filter:hover {
+  color: #ff385c;
+  transform: translateY(-2px);
+}
+
+/* Active filter style (optional future JS use) */
+.filter.active {
+  color: #ff385c;
+  border-bottom: 2px solid #ff385c;
+}
+
+/* ================= LISTING GRID ================= */
+
+.listing-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.card {
+  border: none;
+  border-radius: 18px;
+  overflow: hidden;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+  background: #fff;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+}
+
+/* Image styling */
+.card-img-top {
+  object-fit: cover;
+  border-radius: 18px;
+  transition:
+    transform 0.35s ease,
+    filter 0.35s ease;
+}
+
+/* Soft blur + zoom on hover */
+.card:hover .card-img-top {
+  transform: scale(1.05);
+  filter: blur(1.2px) brightness(0.92);
+}
+
+/* Overlay for darkening effect */
+.card-img-overlay {
+  background: rgba(0, 0, 0, 0.05);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.card:hover .card-img-overlay {
+  opacity: 1;
+}
+
+/* Card body */
+.card-body {
+  padding: 12px 6px 6px 6px;
+}
+
+.card-text {
+  font-size: 0.95rem;
+  color: #222;
+}
+
+.card-text b {
+  font-weight: 600;
+}
+
+/* Price style */
+.card-text {
+  line-height: 1.4;
+}
+
+/* ================= GRID SPACING ================= */
+
+.row {
+  row-gap: 22px;
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 768px) {
+  #filters {
+    gap: 18px;
+    padding-left: 4px;
+  }
+
+  .filter {
+    min-width: 60px;
+    font-size: 0.7rem;
+  }
+
+  .card-img-top {
+    height: 16rem !important;
+  }
+}
+
+/* ================= SMALL MOBILE ================= */
+
+@media (max-width: 480px) {
+  .card-img-top {
+    height: 14rem !important;
+  }
+
+  .card-text {
+    font-size: 0.9rem;
+  }
+}
+
+/* Title styling */
+.card-text b {
+  display: block;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #222;
+  margin-bottom: 2px;
+
+  /* Truncate long titles */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Price styling */
+.card-text {
+  font-size: 0.95rem;
+  color: #717171;
+}
+
+/* Price number bold */
+.card-text::after {
+  content: "";
+}
+
+/* Target rupee price */
+.card-text {
+  line-height: 1.3;
+}
+
+/* Make price bold and dark */
+.card-text {
+  font-weight: 400;
+}
+
+.card-text br + span {
+  display: none;
+}
+
+/* Better price formatting */
+.card-text {
+  display: block;
+}
+
+/* Strong price look */
+.card-text {
+  color: #222;
+}
+
+.card-text {
+  letter-spacing: 0.2px;
+}
+
+/* Rupee value emphasis */
+.card-text::first-line {
+  font-weight: 600;
+  color: #222;
+}
+
+/* Night text lighter */
+.card-text {
+  position: relative;
+}
+
+.card-text {
+  font-weight: 500;
+}
+
+/* Optional: make /night lighter */
+.card-text {
+  font-size: 0.95rem;
+}
+
+.card-text {
+  color: #222;
+}
+
+.card-text {
+  display: block;
+}
+
+/*......................................... show.ejs .....................................*/
+
+/* ================= SHOW CARD ================= */
+.show-card {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+  max-width: 600px; /* professional width */
+  margin: 0 auto; /* center card */
+}
+
+.show-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+}
+
+/* Image inside show card */
+.show-img {
+  width: 100%;
+  height: 250px; /* smaller height */
+  object-fit: cover; /* keeps aspect ratio, crops nicely */
+  border-radius: 12px 12px 0 0;
+  transition:
+    transform 0.35s ease,
+    filter 0.35s ease;
+}
+
+/* Optional hover effect */
+.show-card:hover .show-img {
+  transform: scale(1.03);
+  filter: brightness(0.95);
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+  .show-card {
+    max-width: 100%;
+  }
+  .show-img {
+    height: 220px;
+  }
+}
+
+@media (max-width: 768px) {
+  .show-img {
+    height: 180px;
+  }
+}
+
+@media (max-width: 480px) {
+  .show-img {
+    height: 160px;
+  }
+}
+
+/* ================= LISTING GRID ================= */
+
+.listing-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.card {
+  border: none;
+  border-radius: 18px;
+  overflow: hidden;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+  background: #fff;
+}
+
+.card:hover {
+  transform: translateY(-3px); /* smaller lift on hover */
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08); /* softer shadow */
+}
+
+/* Image styling */
+.card-img-top {
+  object-fit: cover;
+  border-radius: 18px;
+  transition:
+    transform 0.3s ease,
+    filter 0.3s ease;
+}
+
+/* Soft zoom + subtle blur on hover */
+.card:hover .card-img-top {
+  transform: scale(1.02);
+  filter: blur(0.3px) brightness(0.95);
+}
+
+/* Overlay for subtle darkening effect */
+.card-img-overlay {
+  background: rgba(0, 0, 0, 0.03);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.card:hover .card-img-overlay {
+  opacity: 1; /* subtle overlay on hover */
+}
+
+/* Card body */
+.card-body {
+  padding: 12px 6px 6px 6px;
+}
+
+.card-text {
+  font-size: 0.95rem;
+  color: #222;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.card-text b {
+  display: block;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #222;
+  margin-bottom: 2px;
+
+  /* Truncate long titles */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Price styling */
+.card-text {
+  color: #717171;
+  font-weight: 400;
+}
+
+.card-text::first-line {
+  font-weight: 600;
+  color: #222;
+}
+
+/* ================= GRID SPACING ================= */
+.row {
+  row-gap: 22px;
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 768px) {
+  #filters {
+    gap: 18px;
+    padding-left: 4px;
+  }
+
+  .filter {
+    min-width: 60px;
+    font-size: 0.7rem;
+  }
+
+  .card-img-top {
+    height: 10rem !important;
+  }
+}
+
+/* ================= SMALL MOBILE ================= */
+@media (max-width: 480px) {
+  .card-img-top {
+    height: 10rem !important;
+  }
+
+  .card-text {
+    font-size: 0.9rem;
+  }
+}
+
+/* Map Container Styling */
+#map {
+  width: 100%;
+  height: 400px;
+  border-radius: 18px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+  margin-top: 1rem;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 992px) {
+  #map {
+    height: 300px;
+  }
+}
+
+@media (max-width: 576px) {
+  #map {
+    height: 220px;
+  }
+}
+
+.star-rating {
+  display: flex;
+  flex-direction: row-reverse; /* highest rating on left */
+  justify-content: flex-start;
+  gap: 4px;
+}
+
+.star-rating input {
+  display: none; /* hide radio buttons */
+}
+
+.star-rating label {
+  cursor: pointer;
+  font-size: 1.5rem;
+  color: #d1d5db; /* default gray */
+  transition: color 0.2s;
+}
+
+.star-rating label:hover,
+.star-rating label:hover ~ label {
+  color: #ffcc00; /* highlight on hover */
+}
+
+.star-rating input:checked ~ label,
+.star-rating input:checked ~ label ~ label {
+  color: #ffcc00; /* selected stars remain filled */
+}
+
+.star-rating label i {
+  pointer-events: none; /* click passes to label */
+}
+
+/*................................. New.ejs.................................. */
+/* Form Container */
+form.needs-validation {
+  background: #ffffff;
+  padding: 28px;
+  border-radius: 16px;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.06);
+}
+
+/* Page Title */
+h2 {
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+/* Labels */
+.form-label {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+/* Inputs & Textarea */
+.form-control {
+  border-radius: 10px;
+  padding: 12px 14px;
+  border: 1px solid #ddd;
+  transition: all 0.2s ease;
+  font-size: 0.95rem;
+}
+
+.form-control:focus {
+  border-color: #ff385c;
+  box-shadow: 0 0 0 0.15rem rgba(255, 56, 92, 0.15);
+}
+
+/* File Input */
+input[type="file"] {
+  padding: 10px;
+  background: #fafafa;
+  cursor: pointer;
+}
+
+/* Price + Country Row */
+.row .form-control {
+  height: 48px;
+}
+
+/* Add Button */
+.add-btn {
+  width: 100%;
+  height: 48px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 1rem;
+  background: #ff385c;
+  border: none;
+  transition: 0.25s ease;
+}
+
+.add-btn:hover {
+  background: #e03150;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(255, 56, 92, 0.25);
+}
+
+/* Validation Messages */
+.valid-feedback,
+.invalid-feedback {
+  font-size: 0.85rem;
+}
+
+/* Spacing Fix */
+.mb-3 {
+  margin-bottom: 1.2rem !important;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .col-8.offset-2 {
+    width: 100%;
+    margin: 0;
+  }
+
+  form.needs-validation {
+    padding: 20px;
+    border-radius: 12px;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+}
+
+/*.................................. Edit.ejs............................ */
+/* Form Card */
+.form-card {
+  border-radius: 18px;
+  background: #ffffff;
+}
+
+/* Inputs */
+.form-control {
+  border-radius: 10px;
+  padding: 12px 14px;
+  border: 1px solid #ddd;
+  transition: 0.2s ease;
+}
+
+.form-control:focus {
+  border-color: #ff385c;
+  box-shadow: 0 0 0 0.15rem rgba(255, 56, 92, 0.15);
+}
+
+/* Current Image Preview */
+.current-img-wrapper {
+  width: 100%;
+  max-height: 260px;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid #eee;
+}
+
+.current-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Button */
+.edit-btn {
+  background: #ff385c;
+  color: white;
+  border: none;
+  height: 48px;
+  font-weight: 600;
+  border-radius: 12px;
+  transition: 0.25s ease;
+}
+
+.edit-btn:hover {
+  background: #e03150;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(255, 56, 92, 0.25);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .form-card {
+    padding: 20px !important;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+}
+
+/* ================== BUTTONS ================== */
+.btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px; /* spacing between buttons */
+  margin: 20px 0;
+  justify-content: flex-start; /* aligns to left; change to center if needed */
+}
+
+.btns .btn {
+  padding: 0.5rem 1rem;
+  font-size: 0.95rem;
+  border-radius: 0.375rem;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+/* Edit button style */
+.edit-btn {
+  background-color: #2563eb; /* blue */
+  color: #fff;
+  border: none;
+}
+
+.edit-btn:hover {
+  background-color: #1e40af;
+  color: #fff;
+}
+
+/* Delete button style */
+.btns form button,
+.btn-outline-danger {
+  background-color: #ef4444; /* red */
+  color: #fff;
+  border: none;
+}
+
+.btn-outline-danger:hover,
+.btns form button:hover {
+  background-color: #b91c1c;
+  color: #fff;
+}
+
+/* Submit button for review */
+.btn-outline-dark {
+  border: 1px solid #374151;
+  background-color: transparent;
+  color: #374151;
+  transition: all 0.3s ease;
+}
+
+.btn-outline-dark:hover {
+  background-color: #374151;
+  color: #fff;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .btns {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .btns .btn {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* ..............................Signup.ejs.............................. */
+/* Auth Card */
+.auth-card {
+  border-radius: 18px;
+  background: #ffffff;
+}
+
+/* Inputs */
+.form-control {
+  border-radius: 10px;
+  padding: 12px 14px;
+  border: 1px solid #ddd;
+  transition: 0.2s ease;
+}
+
+.form-control:focus {
+  border-color: #ff385c;
+  box-shadow: 0 0 0 0.15rem rgba(255, 56, 92, 0.15);
+}
+
+/* Button */
+.auth-btn {
+  background: #ff385c;
+  color: white;
+  border: none;
+  height: 48px;
+  font-weight: 600;
+  border-radius: 12px;
+  transition: 0.25s ease;
+}
+
+.auth-btn:hover {
+  background: #e03150;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(255, 56, 92, 0.25);
+}
+
+/* Link */
+.auth-link {
+  color: #ff385c;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.auth-link:hover {
+  text-decoration: underline;
+}
+
+/* Mobile spacing */
+@media (max-width: 576px) {
+  .auth-card {
+    padding: 20px !important;
+  }
+}
+
+/* .................................Footer.ejs ................................*/
+
+.footer {
+  background: #000;
+  color: #fff;
+  padding: 20px 10px;
+  margin-top: auto;
+}
+
+.footer-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-links a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+.footer-socials i {
+  font-size: 18px;
+  margin: 0 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.footer-socials i:hover {
+  color: #ff385c;
+  transform: scale(1.2);
+}

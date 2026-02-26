@@ -1,0 +1,65 @@
+<nav class="navbar navbar-expand-md navbar-light bg-white border-bottom shadow-sm sticky-top custom-navbar">
+  <div class="container-fluid px-3">
+
+    <!-- LEFT: Brand + Explore -->
+    <div class="d-flex align-items-center gap-3">
+      <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="/listings">
+        <i class="fa-regular fa-compass"></i>
+        <span class="brand-text">WanderLust</span>
+      </a>
+
+      
+    </div>
+
+    <!-- Toggle button for mobile -->
+    <button
+      class="navbar-toggler border-0"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNavAltMarkup"
+      aria-controls="navbarNavAltMarkup"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- CENTER + RIGHT -->
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+   
+      <!-- CENTER: Search --> 
+      <form class="d-flex search-form mx-md-auto my-3 my-md-0" role="search">
+        <input
+          class="form-control search-input"
+          type="search"
+          placeholder="Search destinations"
+          aria-label="Search"
+        />
+        <button class="btn btn-search" type="submit">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+      </form>
+
+      
+
+      <!-- RIGHT: Host + Auth -->
+      <div class="navbar-nav ms-md-auto align-items-md-center gap-md-2">
+
+        <a class="nav-link fw-semibold host-link" href="/listings/new">
+          WanderLust your home
+        </a>
+
+        <% if(!currUser) { %>
+          <a href="/login" class="btn btn-outline-dark btn-auth">Login</a>
+          <a href="/signup" class="btn btn-primary btn-auth">Sign up</a>
+        <% } %>
+
+        <% if(currUser) { %>
+          <a href="/logout" class="btn btn-outline-danger btn-auth">Log out</a>
+        <% } %>
+
+      </div>
+
+    </div>
+  </div>
+</nav>
